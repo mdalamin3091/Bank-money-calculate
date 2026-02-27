@@ -1,44 +1,31 @@
-// calcolate banking money
-function calculateMoney(input, currentValue, totalBalance, isAdd){
-    // user input value
-    const userInput = document.getElementById(input);
-    // convert string to number
-    const covertInput = parseFloat(userInput.value);
-    if(covertInput > 0){
-        // previous Value 
-        const currentTotal = document.getElementById(currentValue);
-        // convert previous value string to number
-        const convertTotal = parseFloat(currentTotal.innerText)
+function calculateMoney(inputId, currentAmountId, totalBalanceId, isAdd) {
+    const inputField = document.getElementById(inputId);
+    const amountDisplay = document.getElementById(currentAmountId);
+    const balanceDisplay = document.getElementById(totalBalanceId);
 
-        // total value
-        const totalValue = covertInput + convertTotal;
-        currentTotal.innerText = totalValue;
+    // 1. Parse values and handle validation
+    const inputValue = parseFloat(inputField.value);
+    const currentAmount = parseFloat(amountDisplay.innerText);
+    const currentBalance = parseFloat(balanceDisplay.innerText);
 
-        // total balance calculate
-        const currentBalance = document.getElementById(totalBalance);
+    // Clean up the UI immediately
+    inputField.value = "";
 
-        // convert balance string to number
-        const convertBalance = parseFloat(currentBalance.innerText);
-
-        if(isAdd == true){
-            // update total balance
-            const updateBalance = convertBalance + totalValue;
-            currentBalance.innerText = updateBalance;
-
-            // clear input
-            userInput.value = "";
-            return updateBalance;
-        }else{
-            // update total balance
-            const updateBalance = convertBalance - totalValue;
-            currentBalance.innerText = updateBalance;
-            
-            // clear input
-            userInput.value = "";
-        }
-    }else{
-        alert("Please Enter a valid number");
-        // clear input
-        userInput.value = "";
+    if (isNaN(inputValue) || inputValue <= 0) {
+        return alert("Please enter a valid positive number");
     }
+
+    // 2. Update the individual category (Deposit/Withdraw)
+    const newCategoryTotal = currentAmount + inputValue;
+    amountDisplay.innerText = newCategoryTotal;
+
+    // 3. Update the main balance based on isAdd boolean
+    // Using a Ternary Operator for cleaner logic
+    const updatedBalance = isAdd 
+        ? currentBalance + inputValue 
+        : currentBalance - inputValue;
+
+    balanceDisplay.innerText = updatedBalance;
+
+    return updatedBalance;
 }
